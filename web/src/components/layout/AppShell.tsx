@@ -1,11 +1,25 @@
 import { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/cn';
+import { q } from '@/api/hooks';
 import { Icon, IconButton, Notice, type IconName } from '@/components/ui';
 import { useAuth, useMode } from '@/state/auth';
 import { useTheme } from '@/state/theme';
 import { useLive } from '@/state/live';
 import { ErrorBoundary } from './ErrorBoundary';
+
+/** Footer of the sidebar: product line and the running version (from the server, never hardcoded). */
+function SidebarFooter() {
+  const settings = useQuery(q.settings());
+  const version = settings.data?.version;
+  return (
+    <div className="mt-auto px-2 text-xs text-muted">
+      <div>Docker maintenance dashboard</div>
+      {version ? <div data-testid="app-version">Version {version}</div> : null}
+    </div>
+  );
+}
 
 const NAV: { to: string; label: string; icon: IconName; end?: boolean }[] = [
   { to: '/', label: 'Dashboard', icon: 'dashboard', end: true },
@@ -92,7 +106,7 @@ export function AppShell() {
       <aside className="hidden w-60 shrink-0 flex-col gap-6 border-r border-border bg-surface px-3 py-4 lg:flex">
         <Brand />
         <NavList />
-        <div className="mt-auto px-2 text-xs text-muted">Docker maintenance dashboard</div>
+        <SidebarFooter />
       </aside>
       {/* mobile drawer */}
       {open ? (

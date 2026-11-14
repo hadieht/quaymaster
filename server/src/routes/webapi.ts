@@ -4,6 +4,7 @@ import { parseBody } from '../app.js';
 import type { AppContext } from '../context.js';
 import { cronError, isValidTimeZone, nextOccurrences } from '../maintenance/time.js';
 import { notFound } from '../util/errors.js';
+import { VERSION } from '../version.js';
 
 /** Endpoints added for the web UI (phase 3): settings overview, own sessions, cron preview, stats overview. */
 
@@ -27,7 +28,7 @@ export function registerWebApiRoutes(app: FastifyInstance, ctx: AppContext): voi
   app.get('/system/settings', async () => {
     const c = ctx.config;
     return {
-      version: process.env['npm_package_version'] ?? '0.1.0',
+      version: VERSION,
       retention: {
         eventDays: c.eventRetentionDays,
         auditDays: c.auditRetentionDays,

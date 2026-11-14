@@ -3,6 +3,13 @@
 All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.2.1] - 2026-11-14
+
+### Fixed
+
+- The version shown in Settings was always `0.1.0` in the container (it was read from an npm variable that only exists
+  under `npm run`). The server now reads it from `package.json` at runtime, and the sidebar shows the running version.
+
 ## [0.2.0] - 2026-11-14
 
 ### Added
