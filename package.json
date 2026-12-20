@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Docker management and maintenance dashboard",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "node": ">=22"
   },
